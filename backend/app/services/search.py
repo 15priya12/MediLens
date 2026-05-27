@@ -25,12 +25,17 @@ def build_search_text(filename: str, ocr_text: str, summary: str, lab_names: lis
     return "\n".join([filename, summary, " ".join(lab_names), ocr_text])
 
 
-def search_documents(db: Session, query: str, limit: int = 10) -> list[tuple[Document, float, list[str]]]:
+def search_documents(db: Session, query: str, limit: int = 10, hospital_id: int | None = None, patient_id: str | None = None) -> list[tuple[Document, float, list[str]]]:
     query_tokens = tokenize(expand_query(query))
     if not query_tokens:
         return []
 
-    indexes = db.query(SearchIndex).join(Document).order_by(Document.created_at.desc()).all()
+    index_query = db.query(SearchIndex).join(Document)
+    if hospital_id is not None:
+        index_query = index_query.filter(Document.hospital_id == hospital_id)
+    if patient_id is not None:
+        index_query = index_query.filter(Document.patient_id == patient_id)
+    indexes = index_query.order_by(Document.created_at.desc()).all()
     scored: list[tuple[Document, float, list[str]]] = []
     for index in indexes:
         score = cosine_score(query_tokens, Counter(json.loads(index.vector_json)))

@@ -10,8 +10,10 @@ flowchart LR
     Flags --> Diet["Diet plan generator: Ollama or local fallback"]
     Summary --> DB[("SQLite")]
     Diet --> DB
+    DB --> Trends["Trend and compare analysis"]
     DB --> Search["Search scoring"]
     Search --> UI
+    Trends --> UI
     DB --> JSON["Structured JSON output"]
     JSON --> UI
 ```

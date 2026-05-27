@@ -69,3 +69,24 @@ curl -X PATCH "http://localhost:8000/documents/1" \
 ```bash
 curl -X DELETE "http://localhost:8000/documents/1"
 ```
+
+## Login
+
+```bash
+curl -X POST "http://localhost:8000/auth/login" \
+  -H "Content-Type: application/json" \
+  -d "{\"role\":\"patient\",\"user_id\":\"P-42\",\"password\":\"demo\"}"
+```
+
+## Patient Trends
+
+```bash
+curl "http://localhost:8000/patients/P-42/trends"
+curl "http://localhost:8000/patients/P-42/compare"
+```
+
+## Download Diet Plan PDF
+
+```bash
+curl -o meal-plan.pdf "http://localhost:8000/diet-plans/1/pdf"
+```

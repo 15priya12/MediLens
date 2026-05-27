@@ -21,6 +21,7 @@ class DocumentListItem(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    hospital_id: int
     filename: str
     content_type: str
     status: str
@@ -76,3 +77,49 @@ class DocumentMetadataUpdate(BaseModel):
     patient_id: str | None = None
     report_date: str | None = None
     filename: str | None = None
+
+
+class LoginRequest(BaseModel):
+    user_id: str
+    password: str
+    role: str
+    hospital_slug: str = "demo-hospital"
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    role: str
+    user_id: str
+    display_name: str
+    hospital_id: int
+    hospital_name: str
+    hospital_slug: str
+    patient_id: str | None = None
+
+
+class HospitalOnboardRequest(BaseModel):
+    name: str
+    slug: str
+    admin_user_id: str
+    admin_password: str
+    admin_display_name: str = "Hospital Administrator"
+
+
+class HospitalRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    slug: str
+    created_at: datetime
+
+
+class PatientSummary(BaseModel):
+    patient_id: str
+    patient_name: str | None
+    report_count: int
+    abnormal_count: int
+    latest_report_date: str | None
+    latest_document_id: int
+    latest_summary: str

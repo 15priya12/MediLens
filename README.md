@@ -18,6 +18,9 @@ MediLens is an AI-powered healthcare document intelligence prototype for lab-rep
 - Card-based diet workflow with restriction chips, deficiency-aware food suggestions, foods to limit, saved charts, and recipe search links
 - Downloadable 7-day meal-plan chart with curated recipe links
 - Patient-grouped report history, editable patient/report metadata, and report deletion
+- Demo administrator/patient login portal with patient-scoped report access
+- Trend analysis across reports: lab graphs, latest-vs-previous deltas, and longitudinal insights
+- PDF meal-plan export from saved diet charts
 - Synthetic public-safe lab report generator
 - MIMIC-IV adapter stub for future credentialed CSV imports
 
@@ -99,9 +102,19 @@ DELETE /documents/{id}
 GET /documents/{id}/json
 POST /documents/{id}/diet-plans
 GET /documents/{id}/diet-plans
+GET /diet-plans/{id}/pdf
+POST /auth/login
+GET /patients/{patient_id}/documents
+GET /patients/{patient_id}/trends
+GET /patients/{patient_id}/compare
 GET /search?q=hemoglobin low
 POST /demo/generate
 ```
+
+Demo login:
+
+- Administrator: choose `Administrator`, use any admin ID/password.
+- Patient: choose `Patient`, enter the patient ID assigned on reports, such as `P-42`.
 
 See `docs/api_examples.md` for example responses.
 
